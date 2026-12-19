@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مستر أنس شبل | دحيح الكيمياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #040b14;
+      --panel: #091628;
+      --panel-2: #0e2038;
+      --cyan: #22d3ee;
+      --gold: #facc15;
+      --emerald: #10b981;
+      --rose: #fb7185;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --line: rgba(34, 211, 238, 0.24);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+    .wrap { width: min(1180px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(4, 11, 20, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line); padding: 12px 0;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; font-weight: 900; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+      border: 1px solid var(--cyan); color: var(--cyan); background: rgba(34, 211, 238, 0.12);
+    }
+    .brand small { display: block; color: var(--gold); font-size: 0.76rem; font-weight: 800; }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .nav-links a.link { color: #cbd5e1; text-decoration: none; font-weight: 700; font-size: 0.92rem; }
+    .nav-links a.link:hover { color: var(--cyan); }
+
+    .btn, .btn-wa {
+      border: 0; border-radius: 11px; padding: 10px 18px; font-weight: 900;
+      cursor: pointer; text-decoration: none; font-size: 0.92rem;
+      display: inline-flex; align-items: center; gap: 7px; transition: 0.2s;
+    }
+    .btn:hover, .btn-wa:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, #06b6d4, #0284c7); color: #03131f; }
+    .btn-outline { background: rgba(250, 204, 21, 0.1); color: #fef08a; border: 1px solid var(--gold); }
+    .btn-wa { background: linear-gradient(135deg, #10b981, #059669); color: #032116; }
+
+    .hero {
+      padding: 56px 0;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(34, 211, 238, 0.2), transparent 52%),
+        radial-gradient(circle at 15% 85%, rgba(250, 204, 21, 0.1), transparent 50%),
+        var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 30px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.4);
+      color: #67e8f9; padding: 5px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 3.8vw, 2.6rem); font-weight: 900; line-height: 1.28; margin-bottom: 14px; }
+    .hero h1 span { color: var(--cyan); }
+    .hero p { color: #cbd5e1; font-size: 1.02rem; margin-bottom: 22px; max-width: 600px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 520px; }
+    .stat { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 12px; text-align: center; }
+    .stat strong { display: block; color: var(--cyan); font-size: 1.25rem; font-weight: 900; }
+    .stat span { color: var(--muted); font-size: 0.78rem; font-weight: 700; }
+
+    .portrait-card {
+      background: linear-gradient(160deg, rgba(34,211,238,0.16), var(--panel));
+      border: 1px solid rgba(34,211,238,0.42); border-radius: 24px; padding: 14px; text-align: center;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+    }
+    .portrait-card img {
+      width: 100%; height: 360px; object-fit: cover; object-position: top center;
+      border-radius: 18px; display: block; background: #07162a;
+    }
+    .portrait-cap {
+      margin-top: 12px; background: #040b14; border: 1px solid rgba(250,204,21,0.28);
+      border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .portrait-cap strong { color: var(--gold); font-size: 1.02rem; }
+    .portrait-cap span { color: #cbd5e1; font-size: 0.8rem; font-weight: 700; }
+
+    .features { padding: 38px 0 12px; }
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .feat {
+      background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
+      padding: 18px; display: flex; gap: 13px; align-items: flex-start;
+    }
+    .feat-ico {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      display: grid; place-items: center; background: rgba(34,211,238,0.12); color: var(--cyan); border: 1px solid var(--line);
+    }
+    .feat h3 { font-size: 1rem; font-weight: 800; margin-bottom: 3px; }
+    .feat p { font-size: 0.85rem; color: var(--muted); }
+
+    section.sec { padding: 44px 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .sec-head h2 { font-size: 1.6rem; font-weight: 900; }
+    .sec-head h2 span { color: var(--cyan); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .tab { background: var(--panel); color: var(--text); border: 1px solid var(--line); padding: 9px 18px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+    .tab.active { background: var(--cyan); color: #04101a; border-color: var(--cyan); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between; transition: 0.22s;
+    }
+    .card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+    .thumb {
+      height: 185px; padding: 15px; position: relative; overflow: hidden;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      background: linear-gradient(135deg, #071e38, #0891b2);
+    }
+    .thumb img {
+      width: 102px; height: 132px; object-fit: cover; object-position: top center;
+      border-radius: 13px; border: 1px solid rgba(255,255,255,0.28); background: #040b14;
+    }
+    .tag {
+      position: absolute; top: 11px; right: 11px; background: rgba(4,11,20,0.92);
+      border: 1px solid var(--cyan); color: #67e8f9; padding: 3px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800;
+    }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between; }
+    .card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 4px; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+
+    .quiz-box {
+      background: linear-gradient(145deg, var(--panel-2), #061222);
+      border: 1px solid rgba(250,204,21,0.35); border-radius: 20px; padding: 24px;
+    }
+    .quiz-box h2 { color: var(--gold); font-size: 1.4rem; font-weight: 900; margin-bottom: 6px; }
+    .q-item { background: var(--bg); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; margin: 12px 0; }
+    .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; margin-top: 8px; }
+    .opt { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); padding: 9px 12px; border-radius: 9px; cursor: pointer; font-size: 0.88rem; }
+    #quizOut { display: none; margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(16,185,129,0.12); border: 1px solid var(--emerald); color: #e2e8f0; }
+
+    .closing {
+      background: linear-gradient(135deg, #240c18, #0b192c 55%, var(--bg));
+      border-top: 1px solid rgba(251,113,133,0.35); border-bottom: 1px solid var(--line); padding: 36px 0;
+    }
+    .closing-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 26px; align-items: center; }
+    .closing h2 { font-size: 1.65rem; font-weight: 900; margin-bottom: 8px; }
+    .closing h2 span { color: var(--rose); }
+    .closing img { width: 100%; max-height: 270px; object-fit: cover; object-position: top center; border-radius: 16px; display: block; background: #07162a; }
+
+    footer { background: #02060c; padding: 36px 0 24px; color: var(--muted); font-size: 0.9rem; }
+    .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin-bottom: 18px; }
+    footer h4 { color: var(--cyan); margin-bottom: 8px; font-weight: 800; }
+    footer a { color: var(--gold); text-decoration: none; font-weight: 800; }
+    .copy { text-align: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 14px; font-size: 0.84rem; }
+
+    @media (max-width: 840px) {
+      .hero-grid, .closing-grid { grid-template-columns: 1fr; }
+      .nav-links a.link { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/>
+          </svg>
+        </span>
+        <span>مستر أنس شبل <small>دحيح الكيمياء • Mr. Anas Shibl</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#courses" class="link">الكورسات</a>
+        <a href="#quiz" class="link">اختبر نفسك</a>
+        <a class="btn-wa" target="_blank" href="https://wa.me/201034098417?text=السلام%20عليكم،%20أريد%20الاشتراك%20مع%20مستر%20أنس%20شبل">واتساب التيم: 01034098417</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          منصة الكيمياء للثانوية العامة • 2026
+        </div>
+        <h1 id="hookLine">لو الكيمياء عاملاك جنان، ادخل هنا وشوف الأمان — <span>دحيح الكيمياء</span></h1>
+        <p>منصة مستر أنس شبل: شرح مبسط يثبت المعلومة، حصص حل مكثفة على النظام الحديث، واجبات واختبارات تفاعلية مع متابعة مستمرة.</p>
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-primary">تصفح الكورسات</a>
+          <a href="#quiz" class="btn btn-outline">اختبر مستواك</a>
+          <button type="button" class="btn btn-outline" onclick="cycleHook()">تغيير الهوك</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>+50</strong><span>محاضرة شرح وحل</span></div>
+          <div class="stat"><strong>+1500</strong><span>سؤال حديث</span></div>
+          <div class="stat"><strong>24/7</strong><span>دعم التيم</span></div>
+        </div>
+      </div>
+
+      <div class="portrait-card">
+        <img src="img1.png" alt="مستر أنس شبل - دحيح الكيمياء" onerror="this.style.opacity='0.25'" />
+        <div class="portrait-cap">
+          <strong>مستر أنس شبل</strong>
+          <span>دحيح الكيمياء</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap feat-grid">
+      <div class="feat">
+        <div class="feat-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div><h3>شرح من الصفر</h3><p>ربط المعادلات والأفكار بأسلوب عملي يفهمك بدل الحفظ.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div><h3>امتحانات فورية</h3><p>تقييم بعد كل محاضرة مع تفسير واضح لكل سؤال.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div><h3>متابعة واتساب</h3><p>فريق دعم جاهز لتفعيل الاشتراك والرد على استفساراتك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="courses">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>الكورسات <span>والمحاضرات</span></h2>
+        <span id="countTxt" style="color:var(--cyan);font-weight:800;">عرض 3 كورسات</span>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab active" onclick="filterGrade('all', this)">الكل</button>
+        <button type="button" class="tab" onclick="filterGrade('3', this)">تالتة ثانوي</button>
+        <button type="button" class="tab" onclick="filterGrade('2', this)">تانية ثانوي</button>
+      </div>
+      <div class="grid" id="coursesGrid">
+        <article class="card" data-g="3">
+          <div class="thumb">
+            <span class="tag">تالتة ثانوي</span>
+            <div><small style="color:var(--gold);font-weight:800;">الباب الأول</small><h3 style="color:#fff;">العناصر الانتقالية</h3></div>
+            <img src="img1.png" alt="العناصر الانتقالية" onerror="this.style.opacity='0.25'" />
+          </div>
+          <div class="card-body">
+            <div><h3>العناصر الانتقالية والحديد</h3><p>شرح تفصيلي + حالات التأكسد + واجب وامتحان.</p></div>
+            <a class="btn btn-primary" target="_blank" href="https://wa.me/201034098417?text=حجز%20العناصر%20الانتقالية%20-%20مستر%20أنس%20شبل">احجز عبر واتساب (01034098417)</a>
+          </div>
+        </article>
+
+        <article class="card" data-g="3">
+          <div class="thumb" style="background:linear-gradient(135deg,#241145,#7c3aed);">
+            <span class="tag">تالتة ثانوي</span>
+            <div><small style="color:var(--gold);font-weight:800;">من الصفر</small><h3 style="color:#fff;">الكيمياء العضوية</h3></div>
+            <img src="img1.png" alt="الكيمياء العضوية" onerror="this.style.opacity='0.25'" />
+          </div>
+          <div class="card-body">
+            <div><h3>الكيمياء العضوية</h3><p>تسمية IUPAC + مخططات تحويلات + حل شامل.</p></div>
+            <a class="btn btn-primary" target="_blank" href="https://wa.me/201034098417?text=حجز%20الكيمياء%20العضوية%20-%20مستر%20أنس%20شبل">احجز عبر واتساب (01034098417)</a>
+          </div>
+        </article>
+
+        <article class="card" data-g="2">
+          <div class="thumb" style="background:linear-gradient(135deg,#072b22,#059669);">
+            <span class="tag">تانية ثانوي</span>
+            <div><small style="color:var(--gold);font-weight:800;">تأسيس</small><h3 style="color:#fff;">الذرة والجدول</h3></div>
+            <img src="img1.png" alt="الذرة والجدول الدوري" onerror="this.style.opacity='0.25'" />
+          </div>
+          <div class="card-body">
+            <div><h3>بنية الذرة والجدول الدوري</h3><p>أعداد الكم + التوزيع الإلكتروني + تدريبات.</p></div>
+            <a class="btn btn-primary" target="_blank" href="https://wa.me/201034098417?text=حجز%20تانية%20ثانوي%20-%20مستر%20أنس%20شبل">احجز عبر واتساب (01034098417)</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="quiz">
+    <div class="wrap">
+      <div class="quiz-box">
+        <h2>اختبار كيمياء سريع (3 أسئلة)</h2>
+        <p style="color:var(--muted);font-size:0.9rem;">جاوب وشوف نتيجتك وتفسير الإجابة فوراً.</p>
+        <div class="q-item">
+          <strong>1. أعلى حالة تأكسد في السلسلة الانتقالية الأولى توجد في:</strong>
+          <div class="q-opts">
+            <label class="opt"><input type="radio" name="q1" value="a" /> الحديد (Fe)</label>
+            <label class="opt"><input type="radio" name="q1" value="b" /> المنجنيز (Mn)</label>
+            <label class="opt"><input type="radio" name="q1" value="c" /> النحاس (Cu)</label>
+          </div>
+        </div>
+        <div class="q-item">
+          <strong>2. الصيغة العامة للألكينات مفتوحة السلسلة هي:</strong>
+          <div class="q-opts">
+            <label class="opt"><input type="radio" name="q2" value="a" /> CₙH₂ₙ₊₂</label>
+            <label class="opt"><input type="radio" name="q2" value="b" /> CₙH₂ₙ</label>
+            <label class="opt"><input type="radio" name="q2" value="c" /> CₙH₂ₙ₋₂</label>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline" style="width:100%;justify-content:center;" onclick="checkQuiz()">اعرض النتيجة</button>
+        <div id="quizOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap closing-grid">
+      <div>
+        <h2>جاهز تقفّل <span>الكيمياء</span> مع مستر أنس شبل؟</h2>
+        <p style="color:#cbd5e1;margin-bottom:16px;">تواصل مع فريق الدعم والحجز مباشرة لتفعيل اشتراكك ومعرفة مواعيد المحاضرات والامتحانات.</p>
+        <a class="btn-wa" target="_blank" href="https://wa.me/201034098417?text=تفعيل%20الاشتراك%20-%20مستر%20أنس%20شبل">احجز الآن: 01034098417</a>
+      </div>
+      <img src="img2.png" alt="بانر مستر أنس شبل" onerror="this.style.opacity='0.25'" />
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h4>مستر أنس شبل — دحيح الكيمياء</h4>
+          <p>Mr. Anas Shibl — منصة تعليمية للثانوية العامة.</p>
+        </div>
+        <div>
+          <h4>التواصل الرسمي</h4>
+          <p>واتساب: <a target="_blank" href="https://wa.me/201034098417">01034098417</a></p>
+          <p>إيميل العمل: <a href="mailto:mranasshibl@gmail.com">mranasshibl@gmail.com</a></p>
+        </div>
+        <div>
+          <h4>السياسات</h4>
+          <p>المحتوى والاختبارات مخصصة للطلاب المشتركين فقط.</p>
+        </div>
+      </div>
+      <div class="copy">جميع الحقوق محفوظة © 2026 مستر أنس شبل (دحيح الكيمياء)</div>
+    </div>
+  </footer>
+
+  <script>
+    const hooks = [
+      'لو الكيمياء عاملاك جنان، ادخل هنا وشوف الأمان — <span>دحيح الكيمياء</span>',
+      'بدل ما تلف وتحتار، ادخل هنا وخد القرار — <span>مستر أنس شبل</span>',
+      'لو الكيمياء عاملة لك جبال، ادخل هنا وشوف الحال — <span>دحيح الكيمياء</span>'
+    ];
+    let hi = 0;
+    function cycleHook() {
+      hi = (hi + 1) % hooks.length;
+      document.getElementById('hookLine').innerHTML = hooks[hi];
+    }
+    function filterGrade(g, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      let n = 0;
+      document.querySelectorAll('#coursesGrid .card').forEach(c => {
+        const show = g === 'all' || c.dataset.g === g;
+        c.style.display = show ? 'flex' : 'none';
+        if (show) n++;
+      });
+      document.getElementById('countTxt').textContent = 'عرض ' + n + ' كورسات';
+    }
+    function checkQuiz() {
+      let s = 0;
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      if (q1 && q1.value === 'b') s++;
+      if (q2 && q2.value === 'b') s++;
+      const out = document.getElementById('quizOut');
+      out.style.display = 'block';
+      out.innerHTML = '<strong>نتيجتك: ' + s + ' من 2</strong><br/>1) المنجنيز (Mn) يعطي (+7).<br/>2) الألكينات صيغتها CₙH₂ₙ.';
+    }
+  </script>
+</body>
+</html
